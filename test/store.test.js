@@ -53,6 +53,20 @@ test("token similarity is deterministic", () => {
   assert.equal(similarity(tokenize("跨对话功能索引"), tokenize("实现跨对话功能索引方案")) >= .5, true);
 });
 
+test("persists workflow settings and allows pausing automation rules", () => {
+  const { store, clean } = fixture();
+  try {
+    store.setSetting("wip_in_progress", 6);
+    store.setSetting("wip_review", 8);
+    const rule = store.saveRule({ name: "AI 选题", config: { url: "https://example.com/feed.xml" } });
+    store.saveRule({ ...rule, enabled: false });
+    const board = store.getBoard();
+    assert.deepEqual(board.settings, { inProgressWip: 6, reviewWip: 8 });
+    assert.equal(board.rules[0].enabled, false);
+    assert.equal(board.rules[0].config.url, "https://example.com/feed.xml");
+  } finally { clean(); }
+});
+
 test("resolves a Codex command on every platform", () => {
   assert.equal(typeof resolveCodexCommand(), "string");
   assert.ok(resolveCodexCommand().length > 0);

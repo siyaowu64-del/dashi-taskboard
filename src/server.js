@@ -133,7 +133,7 @@ async function callTool(name, args = {}) {
 }
 
 function uiHtml() {
-  const css = fs.readFileSync(path.join(ROOT, "web", "taskboard.css"), "utf8");
+  const css = ["taskboard.css", "taskboard-settings.css"].map(file => fs.readFileSync(path.join(ROOT, "web", file), "utf8")).join("\n");
   const js = fs.readFileSync(path.join(ROOT, "web", "taskboard.js"), "utf8");
   return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}</style></head><body><div id="app"></div><script type="module">${js}</script></body></html>`;
 }

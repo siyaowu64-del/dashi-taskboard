@@ -48,8 +48,8 @@ function render() {
         <div class="brand"><span class="brandmark">大</span><div><strong>dashi-taskboard</strong><small>让功能穿过对话，而不是消失在对话里</small></div></div>
         <div class="toolbar">
           <label class="search"><span>⌕</span><input id="search" placeholder="搜索功能、标签、对话…" value="${esc(query)}"></label>
-          <button class="ghost" data-action="scan">↻ 扫描对话</button>
-          <button class="ghost" data-action="rules">⚡ 自动化</button>
+          <button class="ghost" data-action="scan" aria-label="扫描 Codex 对话">↻ 扫描对话</button>
+          <button class="ghost" data-action="rules" aria-label="工作流与静默自动化">⚡ 自动化</button>
           <button class="primary" data-action="new">＋ 新建卡片</button>
           <button class="icon" data-action="fullscreen" title="全屏">⛶</button>
         </div>
@@ -149,9 +149,16 @@ function openCardModal(card=null,status="backlog") {
 }
 
 function openRules() {
-  modal(`<header><h2>静默自动化</h2><button class="close-modal">×</button></header><p class="modal-intro">内容先进入积压事项，不会越过人的优先级边界。</p><div class="rule-list">${state.rules.length?state.rules.map(r=>`<div><span class="rss">RSS</span><b>${esc(r.name)}</b><small>${esc(r.config.url)}</small><em>${r.lastError?"同步失败":r.lastRunAt?`上次 ${date(r.lastRunAt)}`:"尚未同步"}</em></div>`).join(""):`<div class="empty-state">还没有内容源。</div>`}</div><form id="rule-form"><label>规则名称<input name="name" required placeholder="例如：AI 产品情报"></label><label>RSS / Atom 地址<input name="url" required type="url" placeholder="https://example.com/feed.xml"></label><div class="form-row"><label>包含关键词<input name="keywords" placeholder="AI, Codex"></label><label>自动标签<input name="tags" placeholder="研究, 选题"></label></div><footer><button type="button" id="sync-all">立即同步全部</button><button class="primary" type="submit">添加规则</button></footer></form>`);
+  modal(`<header><h2>工作流与静默自动化</h2><button class="close-modal">×</button></header><p class="modal-intro">控制同时推进的任务数量；外部内容始终先进入积压事项，不会越过人的优先级边界。</p>
+    <form id="wip-form" class="settings-form"><h3>进行中的工作上限</h3><div class="form-row"><label>进行中 WIP<input name="inProgressWip" type="number" min="1" max="99" required value="${state.settings.inProgressWip}"></label><label>审核中 WIP<input name="reviewWip" type="number" min="1" max="99" required value="${state.settings.reviewWip}"></label></div><footer><button class="primary" type="submit">保存上限</button></footer></form>
+    <div class="modal-section-title"><h3>内容源</h3><button type="button" id="sync-all">立即同步全部</button></div>
+    <div class="rule-list">${state.rules.length?state.rules.map(r=>`<div><span class="rss">RSS</span><b>${esc(r.name)}</b><small>${esc(r.config.url)}</small><em>${r.lastError?"同步失败":r.enabled?(r.lastRunAt?`上次 ${date(r.lastRunAt)}`:"尚未同步"):"已暂停"}</em><span class="rule-actions"><button type="button" data-sync-rule="${r.id}">同步</button><button type="button" data-toggle-rule="${r.id}">${r.enabled?"暂停":"启用"}</button></span></div>`).join(""):`<div class="empty-state">还没有内容源。</div>`}</div>
+    <form id="rule-form"><h3>添加 RSS / Atom 来源</h3><label>规则名称<input name="name" required placeholder="例如：AI 产品情报"></label><label>RSS / Atom 地址<input name="url" required type="url" placeholder="https://example.com/feed.xml"></label><div class="form-row"><label>包含关键词<input name="keywords" placeholder="AI, Codex"></label><label>自动标签<input name="tags" placeholder="研究, 选题"></label></div><footer><button class="primary" type="submit">添加规则</button></footer></form>`);
   document.querySelector(".close-modal").onclick=closeModal;
   document.getElementById("sync-all").onclick=()=>loadingCall("sync_feed",{},"正在同步内容源…");
+  document.getElementById("wip-form").onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);await call("update_settings",{inProgressWip:Number(f.get("inProgressWip")),reviewWip:Number(f.get("reviewWip"))});toast("工作上限已保存")};
+  document.querySelectorAll("[data-sync-rule]").forEach(b=>b.onclick=()=>loadingCall("sync_feed",{ruleId:b.dataset.syncRule},"正在同步这个内容源…"));
+  document.querySelectorAll("[data-toggle-rule]").forEach(b=>b.onclick=async()=>{const rule=state.rules.find(r=>r.id===b.dataset.toggleRule);if(!rule)return;const wasEnabled=rule.enabled;await call("save_rule",{id:rule.id,name:rule.name,type:rule.type,enabled:!wasEnabled,config:rule.config});toast(wasEnabled?"内容源已暂停":"内容源已启用")});
   document.getElementById("rule-form").onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);await call("save_rule",{name:f.get("name"),config:{url:f.get("url"),keywords:f.get("keywords").split(/[,，]/).map(x=>x.trim()).filter(Boolean),tags:f.get("tags").split(/[,，]/).map(x=>x.trim()).filter(Boolean)}});closeModal()};
 }
 

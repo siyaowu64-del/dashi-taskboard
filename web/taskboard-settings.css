@@ -1,0 +1,53 @@
+.settings-form {
+  margin: 15px 0;
+  padding: 12px;
+  border: 1px solid #2c3038;
+  border-radius: 10px;
+  background: #121419;
+}
+
+.settings-form h3,
+.modal #rule-form h3,
+.modal-section-title h3 {
+  margin: 0;
+  color: #c8cbd1;
+  font-size: 12px;
+}
+
+.settings-form label { margin: 10px 0 0; }
+.settings-form footer { margin-top: 10px !important; }
+
+.modal-section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 18px 0 8px;
+}
+
+.modal-section-title button,
+.rule-actions button {
+  padding: 6px 8px;
+  font-size: 9px;
+}
+
+.rule-list { margin: 8px 0 18px; }
+.rule-list > div { grid-template-columns: auto minmax(0, 1fr) auto; }
+.rule-list em { grid-row: auto; grid-column: 3; }
+
+.rule-actions {
+  display: flex;
+  grid-column: 3;
+  gap: 4px;
+}
+
+.rule-actions button { background: #111319; }
+
+@media (max-width: 1050px) {
+  .toolbar .ghost { display: inline-block; }
+  .toolbar button { white-space: nowrap; }
+}
+
+@media (max-width: 700px) {
+  .toolbar .ghost { font-size: 0; }
+  .toolbar .ghost::first-letter { font-size: 14px; }
+}
