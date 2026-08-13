@@ -1,0 +1,21 @@
+{
+  "name": "dashi-taskboard",
+  "version": "0.1.0",
+  "description": "A local-first Codex taskboard that turns noisy conversations into feature-centered work.",
+  "type": "module",
+  "private": true,
+  "homepage": "https://github.com/siyaowu64-del/dashi-taskboard#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/siyaowu64-del/dashi-taskboard.git"
+  },
+  "bugs": {
+    "url": "https://github.com/siyaowu64-del/dashi-taskboard/issues"
+  },
+  "engines": { "node": ">=22.5" },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test",
+    "check": "node --check src/server.js && node --check web/taskboard.js && node --test"
+  }
+}

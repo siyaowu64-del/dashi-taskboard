@@ -1,0 +1,29 @@
+{
+  "description": "Mark Codex conversations for silent Dashi Taskboard indexing without blocking the active turn.",
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$PLUGIN_ROOT/scripts/mark-dirty.js\"",
+            "command_windows": "node \"%PLUGIN_ROOT%\\scripts\\mark-dirty.js\"",
+            "timeout": 3
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$PLUGIN_ROOT/scripts/mark-dirty.js\"",
+            "command_windows": "node \"%PLUGIN_ROOT%\\scripts\\mark-dirty.js\"",
+            "timeout": 3
+          }
+        ]
+      }
+    ]
+  }
+}

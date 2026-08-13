@@ -1,0 +1,4 @@
+interface:
+  display_name: "Dashi Taskboard"
+  short_description: "把 Codex 对话洪流整理成按功能推进的可执行任务流"
+  default_prompt: "打开 Dashi Taskboard 并整理当前工作"

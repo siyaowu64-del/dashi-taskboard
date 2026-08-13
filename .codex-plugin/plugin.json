@@ -1,0 +1,29 @@
+{
+  "name": "dashi-taskboard",
+  "version": "0.1.0",
+  "description": "Turn Codex conversations into a feature-centered, executable task flow.",
+  "author": {
+    "name": "siyaowu64-del and Dashi Taskboard contributors",
+    "url": "https://github.com/siyaowu64-del/dashi-taskboard"
+  },
+  "homepage": "https://github.com/siyaowu64-del/dashi-taskboard#readme",
+  "repository": "https://github.com/siyaowu64-del/dashi-taskboard",
+  "license": "MIT",
+  "keywords": ["codex", "taskboard", "kanban", "workflow", "conversation-index"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "大事 Taskboard",
+    "shortDescription": "把对话洪流变成按功能组织的可执行任务流",
+    "longDescription": "Dashi Taskboard 在 Codex 内提供一个本地优先的全屏四列看板。它索引跨对话的功能历史，把低置信度内容静默放入积压事项，并能在卡片进入进行中时创建聚焦的 Codex 执行任务。",
+    "developerName": "siyaowu64-del / Dashi Taskboard contributors",
+    "category": "Productivity",
+    "capabilities": ["Interactive", "Read", "Write"],
+    "defaultPrompt": [
+      "打开我的大事看板",
+      "扫描 Codex 对话并按功能整理",
+      "检查高优先级任务并告诉我下一步"
+    ],
+    "brandColor": "#8B7CF6"
+  },
+  "mcpServers": "./.mcp.json"
+}

@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "dashiTaskboard": {
+      "title": "大事 Taskboard",
+      "description": "Local taskboard, Codex conversation index, RSS inbox, and execution bridge.",
+      "cwd": ".",
+      "command": "node",
+      "args": ["./src/server.js", "--stdio"]
+    }
+  }
+}
