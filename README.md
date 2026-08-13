@@ -27,19 +27,18 @@ Dashi Taskboard 是一个本地优先的开源 Codex 插件。它在 Codex 内�
 
 需要 Codex 桌面端和 Node.js 22.5+。
 
-1. 克隆 [GitHub 仓库](https://github.com/siyaowu64-del/dashi-taskboard)。
-2. 将仓库放入个人插件目录 `~/plugins/dashi-taskboard`，并把该目录加入 Codex 的个人 marketplace。
-3. 安装 `dashi-taskboard@personal`，在 Codex 中启用插件并审查它的本地生命周期钩子。
-4. 重开一个 Codex 任务，说“打开我的大事看板”。首次加载时插件会自动申请全屏显示。
+1. 把 [GitHub 仓库](https://github.com/siyaowu64-del/dashi-taskboard) 添加为 Codex marketplace。
+2. 安装插件，在 Codex 中启用它并审查本地生命周期钩子。
+3. 重开一个 Codex 任务，说“打开我的大事看板”。首次加载时插件会自动申请全屏显示。
 
 Windows PowerShell 示例：
 
 ```powershell
-git clone https://github.com/siyaowu64-del/dashi-taskboard "$HOME/plugins/dashi-taskboard"
-codex plugin add dashi-taskboard@personal
+codex plugin marketplace add siyaowu64-del/dashi-taskboard
+codex plugin add dashi-taskboard@dashi-taskboard
 ```
 
-如果你是从源码直接开发，也可以在仓库目录运行 MCP 服务：
+如果你是从源码直接开发，先克隆仓库，也可以在仓库目录运行 MCP 服务：
 
 本地验证：
 
