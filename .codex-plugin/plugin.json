@@ -1,6 +1,6 @@
 {
   "name": "dashi-taskboard",
-  "version": "0.1.0",
+  "version": "0.1.0+codex.local-20260813-1055",
   "description": "Turn Codex conversations into a feature-centered, executable task flow.",
   "author": {
     "name": "siyaowu64-del and Dashi Taskboard contributors",
@@ -9,19 +9,29 @@
   "homepage": "https://github.com/siyaowu64-del/dashi-taskboard#readme",
   "repository": "https://github.com/siyaowu64-del/dashi-taskboard",
   "license": "MIT",
-  "keywords": ["codex", "taskboard", "kanban", "workflow", "conversation-index"],
+  "keywords": [
+    "codex",
+    "taskboard",
+    "kanban",
+    "workflow",
+    "conversation-index"
+  ],
   "skills": "./skills/",
   "interface": {
-    "displayName": "大事 Taskboard",
-    "shortDescription": "把对话洪流变成按功能组织的可执行任务流",
-    "longDescription": "Dashi Taskboard 在 Codex 内提供一个本地优先的全屏四列看板。它索引跨对话的功能历史，把低置信度内容静默放入积压事项，并能在卡片进入进行中时创建聚焦的 Codex 执行任务。",
+    "displayName": "\u5927\u4e8b Taskboard",
+    "shortDescription": "\u628a\u5bf9\u8bdd\u6d2a\u6d41\u53d8\u6210\u6309\u529f\u80fd\u7ec4\u7ec7\u7684\u53ef\u6267\u884c\u4efb\u52a1\u6d41",
+    "longDescription": "Dashi Taskboard \u5728 Codex \u5185\u63d0\u4f9b\u4e00\u4e2a\u672c\u5730\u4f18\u5148\u7684\u5168\u5c4f\u56db\u5217\u770b\u677f\u3002\u5b83\u7d22\u5f15\u8de8\u5bf9\u8bdd\u7684\u529f\u80fd\u5386\u53f2\uff0c\u628a\u4f4e\u7f6e\u4fe1\u5ea6\u5185\u5bb9\u9759\u9ed8\u653e\u5165\u79ef\u538b\u4e8b\u9879\uff0c\u5e76\u80fd\u5728\u5361\u7247\u8fdb\u5165\u8fdb\u884c\u4e2d\u65f6\u521b\u5efa\u805a\u7126\u7684 Codex \u6267\u884c\u4efb\u52a1\u3002",
     "developerName": "siyaowu64-del / Dashi Taskboard contributors",
     "category": "Productivity",
-    "capabilities": ["Interactive", "Read", "Write"],
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
     "defaultPrompt": [
-      "打开我的大事看板",
-      "扫描 Codex 对话并按功能整理",
-      "检查高优先级任务并告诉我下一步"
+      "\u6253\u5f00\u6211\u7684\u5927\u4e8b\u770b\u677f",
+      "\u626b\u63cf Codex \u5bf9\u8bdd\u5e76\u6309\u529f\u80fd\u6574\u7406",
+      "\u68c0\u67e5\u9ad8\u4f18\u5148\u7ea7\u4efb\u52a1\u5e76\u544a\u8bc9\u6211\u4e0b\u4e00\u6b65"
     ],
     "brandColor": "#8B7CF6"
   },
